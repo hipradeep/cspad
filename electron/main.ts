@@ -8,6 +8,8 @@ import * as fs from 'fs';
 app.disableHardwareAcceleration();
 app.commandLine.appendSwitch('disable-features', 'MediaFoundationVideoCapture');
 app.commandLine.appendSwitch('disable-webrtc');
+app.commandLine.appendSwitch('disable-direct-composition');
+app.commandLine.appendSwitch('disable-gpu-driver-overlay');
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -20,7 +22,7 @@ function createWindow() {
         height: 800,
         icon: path.join(__dirname, '../public/cspad_logo.png'),
         webPreferences: {
-            preload: path.join(__dirname, 'preload.js'),
+            preload: path.join(__dirname, '../dist-electron/preload.js'),
             nodeIntegration: false,
             contextIsolation: true,
         },
@@ -65,13 +67,11 @@ function createWindow() {
             label: 'Action',
             submenu: [
                 {
-                    label: 'Theme',
-                    submenu: [
-                        { label: 'Dark', click: () => mainWindow?.webContents.send('theme:set', 'dark') },
-                        { label: 'Light (Default)', click: () => mainWindow?.webContents.send('theme:set', 'light') },
-                        { label: 'Dracula', click: () => mainWindow?.webContents.send('theme:set', 'dracula') },
-                        { label: 'Monokai', click: () => mainWindow?.webContents.send('theme:set', 'monokai') }
-                    ]
+                    label: 'Settings',
+                    click: () => {
+                        console.log('Action -> Settings clicked. Sending IPC message...');
+                        BrowserWindow.getAllWindows()[0]?.webContents.send('settings:open');
+                    }
                 }
             ]
         }
@@ -109,7 +109,11 @@ app.on('window-all-closed', () => {
     }
 });
 
-// --- IPC Handlers for File System ---
+// --- IPC Handlers for File System and Logging ---
+
+ipcMain.on('log-to-main', (event, msg) => {
+    console.log('[FRONTEND LOG]:', msg);
+});
 
 ipcMain.handle('dialog:openFile', async () => {
     if (!mainWindow) return null;

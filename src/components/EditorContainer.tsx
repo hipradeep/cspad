@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import Editor, { useMonaco } from '@monaco-editor/react';
+import Editor from '@monaco-editor/react';
 import type { Monaco } from '@monaco-editor/react';
 import type { FileState } from '../hooks/useFileSystem';
 
@@ -11,7 +11,7 @@ interface EditorContainerProps {
     onTabClose: (index: number) => void;
     onContentChange: (content: string) => void;
     onSave: () => void;
-    theme: string;
+    autoCompleteEnabled: boolean;
 }
 
 export const EditorContainer: React.FC<EditorContainerProps> = ({
@@ -22,26 +22,12 @@ export const EditorContainer: React.FC<EditorContainerProps> = ({
     onTabClose,
     onContentChange,
     onSave,
-    theme
+    autoCompleteEnabled
 }) => {
-    const monaco = useMonaco();
     const editorRef = useRef<any>(null);
 
     const handleEditorDidMount = (editor: any, monaco: Monaco) => {
         editorRef.current = editor;
-
-        // Customize the theme to match the 'wow' dark theme
-        monaco.editor.defineTheme('csPadTheme', {
-            base: 'vs-dark',
-            inherit: true,
-            rules: [],
-            colors: {
-                'editor.background': '#1e1e20',
-                'editor.lineHighlightBackground': '#2c2c2e',
-                'editorLineNumber.foreground': '#606065',
-            }
-        });
-        monaco.editor.setTheme('csPadTheme');
 
         // Add Save Shortcut (Ctrl+S / Cmd+S)
         editor.addCommand(monaco.KeyMod.CtrlCmd | monaco.KeyCode.KeyS, () => {
@@ -103,7 +89,7 @@ export const EditorContainer: React.FC<EditorContainerProps> = ({
                         path={activeFile.path || activeFile.name} // path prop helps Monaco maintain undo/redo history per file
                         value={activeFile.content}
                         onChange={(val) => onContentChange(val || '')}
-                        theme={theme === 'light' ? 'vs-light' : 'csPadTheme'}
+                        theme="vs-light"
                         onMount={handleEditorDidMount}
                         options={{
                             minimap: { enabled: false }, // Turn off minimap to look cleaner by default
@@ -111,6 +97,9 @@ export const EditorContainer: React.FC<EditorContainerProps> = ({
                             fontFamily: 'var(--font-mono)',
                             smoothScrolling: true,
                             cursorBlinking: 'smooth',
+                            quickSuggestions: autoCompleteEnabled,
+                            suggestOnTriggerCharacters: autoCompleteEnabled,
+                            wordBasedSuggestions: autoCompleteEnabled ? "allDocuments" : "off",
                         }}
                     />
                 ) : (

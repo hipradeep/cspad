@@ -4,10 +4,15 @@ import { contextBridge, ipcRenderer } from 'electron';
 // This is critical for Electron security
 
 contextBridge.exposeInMainWorld('electronAPI', {
+    logToMain: (msg: string) => ipcRenderer.send('log-to-main', msg),
     openFile: () => ipcRenderer.invoke('dialog:openFile'),
     saveFile: (content: string, defaultPath?: string) => ipcRenderer.invoke('dialog:saveFile', content, defaultPath),
-    onSetTheme: (callback: (theme: string) => void) => {
-        ipcRenderer.removeAllListeners('theme:set');
-        ipcRenderer.on('theme:set', (_event, theme) => callback(theme));
+    onOpenSettings: (callback: () => void) => {
+        ipcRenderer.send('log-to-main', 'Preload: Received settings:open channel binding request from App.tsx');
+        ipcRenderer.removeAllListeners('settings:open');
+        ipcRenderer.on('settings:open', () => {
+            ipcRenderer.send('log-to-main', 'Preload: IPC settings:open fired! Forwarding to App.tsx...');
+            callback();
+        });
     }
 });

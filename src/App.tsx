@@ -1,27 +1,31 @@
 import { useEffect, useState } from 'react';
 import { Sidebar } from './components/Sidebar';
 import { EditorContainer } from './components/EditorContainer';
+import { SettingsModal } from './components/SettingsModal';
 import { useFileSystem } from './hooks/useFileSystem';
 
 function App() {
   const fs = useFileSystem();
-  const [theme, setTheme] = useState<string>('light');
+  const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+  const [autoCompleteEnabled, setAutoCompleteEnabled] = useState(true);
 
   useEffect(() => {
-    // Listen for theme set from native Desktop Menu
     // @ts-ignore
-    if (window.electronAPI && window.electronAPI.onSetTheme) {
+    const log = (msg) => window.electronAPI?.logToMain ? window.electronAPI.logToMain(msg) : console.log(msg);
+    log("App mounted. Checking electronAPI for onOpenSettings...");
+
+    // @ts-ignore
+    if (window.electronAPI && window.electronAPI.onOpenSettings) {
+      log("Binding onOpenSettings listener in App.tsx");
       // @ts-ignore
-      window.electronAPI.onSetTheme((newTheme) => {
-        setTheme(newTheme);
+      window.electronAPI.onOpenSettings(() => {
+        log("App.tsx received onOpenSettings execution! Opening modal.");
+        setIsSettingsOpen(true);
       });
+    } else {
+      log("window.electronAPI.onOpenSettings is missing!");
     }
   }, []);
-
-  useEffect(() => {
-    // Apply theme to the document root so CSS picks it up
-    document.documentElement.setAttribute('data-theme', theme);
-  }, [theme]);
 
   return (
     <div className="app-container">
@@ -42,10 +46,16 @@ function App() {
             onTabClose={fs.closeTab}
             onContentChange={fs.updateActiveFileContent}
             onSave={fs.saveFile}
-            theme={theme}
+            autoCompleteEnabled={autoCompleteEnabled}
           />
         </div>
       </div>
+      <SettingsModal
+        isOpen={isSettingsOpen}
+        onClose={() => setIsSettingsOpen(false)}
+        autoCompleteEnabled={autoCompleteEnabled}
+        onToggleAutoComplete={setAutoCompleteEnabled}
+      />
     </div>
   )
 }
