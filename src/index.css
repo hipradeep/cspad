@@ -1,0 +1,103 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Fira+Code:wght@400;500&display=swap');
+
+:root {
+  /* Premium Dark Theme Core Colors */
+  --bg-darker: #18181a;
+  /* Sidebar, status bar */
+  --bg-dark: #1e1e20;
+  /* Editor background, tabs */
+  --bg-light: #2c2c2e;
+  /* Hover states, active tab */
+
+  --text-primary: #e0e0e0;
+  --text-secondary: #909095;
+  --text-muted: #606065;
+
+  --accent: #007acc;
+  /* VS Code inspired blue */
+  --accent-hover: #0066aa;
+
+  --border-color: #333336;
+
+  /* Typography */
+  --font-ui: 'Inter', -apple-system, system-ui, sans-serif;
+  --font-mono: 'Fira Code', ui-monospace, monospace;
+}
+
+[data-theme='light'] {
+  /* Premium Light Theme Colors */
+  --bg-darker: #f0f0f0;
+  /* Sidebar, status bar */
+  --bg-dark: #ffffff;
+  /* Editor background, tabs */
+  --bg-light: #e4e4e4;
+  /* Hover states, active tab */
+
+  --text-primary: #333333;
+  --text-secondary: #666666;
+  --text-muted: #999999;
+
+  --accent: #007acc;
+  /* VS Code inspired blue remains */
+  --accent-hover: #0066aa;
+
+  --border-color: #dddddd;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-ui);
+  background-color: var(--bg-dark);
+  color: var(--text-primary);
+  overflow: hidden;
+  /* App feels like native window, no global scroll */
+  user-select: none;
+  /* Prevent accidental text selection in UI */
+}
+
+/* Custom Scrollbars to look premium */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--bg-light);
+  border-radius: 5px;
+  border: 2px solid var(--bg-dark);
+  /* Fake margin */
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100vw;
+}
+
+.main-content {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+.content-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
