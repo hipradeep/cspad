@@ -6,7 +6,8 @@ import { contextBridge, ipcRenderer } from 'electron';
 contextBridge.exposeInMainWorld('electronAPI', {
     openFile: () => ipcRenderer.invoke('dialog:openFile'),
     saveFile: (content: string, defaultPath?: string) => ipcRenderer.invoke('dialog:saveFile', content, defaultPath),
-    onToggleTheme: (callback: () => void) => {
-        ipcRenderer.on('theme:toggle', () => callback());
+    onSetTheme: (callback: (theme: string) => void) => {
+        ipcRenderer.removeAllListeners('theme:set');
+        ipcRenderer.on('theme:set', (_event, theme) => callback(theme));
     }
 });

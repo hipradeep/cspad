@@ -11,7 +11,7 @@ interface EditorContainerProps {
     onTabClose: (index: number) => void;
     onContentChange: (content: string) => void;
     onSave: () => void;
-    theme: 'light' | 'dark';
+    theme: string;
 }
 
 export const EditorContainer: React.FC<EditorContainerProps> = ({

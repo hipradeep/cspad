@@ -3,6 +3,8 @@ import * as path from "path";
 import { fileURLToPath } from "url";
 import * as fs from "fs";
 app.disableHardwareAcceleration();
+app.commandLine.appendSwitch("disable-features", "MediaFoundationVideoCapture");
+app.commandLine.appendSwitch("disable-webrtc");
 const __filename$1 = fileURLToPath(import.meta.url);
 const __dirname$1 = path.dirname(__filename$1);
 let mainWindow = null;
@@ -12,7 +14,7 @@ function createWindow() {
     height: 800,
     icon: path.join(__dirname$1, "../public/cspad_logo.png"),
     webPreferences: {
-      preload: path.join(__dirname$1, "preload.ts"),
+      preload: path.join(__dirname$1, "preload.js"),
       nodeIntegration: false,
       contextIsolation: true
     }
@@ -59,12 +61,13 @@ function createWindow() {
       label: "Action",
       submenu: [
         {
-          label: "Toggle Theme",
-          click: () => {
-            if (mainWindow) {
-              mainWindow.webContents.send("theme:toggle");
-            }
-          }
+          label: "Theme",
+          submenu: [
+            { label: "Dark", click: () => mainWindow?.webContents.send("theme:set", "dark") },
+            { label: "Light (Default)", click: () => mainWindow?.webContents.send("theme:set", "light") },
+            { label: "Dracula", click: () => mainWindow?.webContents.send("theme:set", "dracula") },
+            { label: "Monokai", click: () => mainWindow?.webContents.send("theme:set", "monokai") }
+          ]
         }
       ]
     }

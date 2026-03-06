@@ -5,15 +5,15 @@ import { useFileSystem } from './hooks/useFileSystem';
 
 function App() {
   const fs = useFileSystem();
-  const [theme, setTheme] = useState<'dark' | 'light'>('dark');
+  const [theme, setTheme] = useState<string>('light');
 
   useEffect(() => {
-    // Listen for theme toggle from native Desktop Menu
+    // Listen for theme set from native Desktop Menu
     // @ts-ignore
-    if (window.electronAPI && window.electronAPI.onToggleTheme) {
+    if (window.electronAPI && window.electronAPI.onSetTheme) {
       // @ts-ignore
-      window.electronAPI.onToggleTheme(() => {
-        setTheme(prev => prev === 'dark' ? 'light' : 'dark');
+      window.electronAPI.onSetTheme((newTheme) => {
+        setTheme(newTheme);
       });
     }
   }, []);

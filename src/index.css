@@ -44,6 +44,36 @@
   --border-color: #dddddd;
 }
 
+[data-theme='dracula'] {
+  --bg-darker: #21222c;
+  --bg-dark: #282a36;
+  --bg-light: #44475a;
+
+  --text-primary: #f8f8f2;
+  --text-secondary: #6272a4;
+  --text-muted: #6272a4;
+
+  --accent: #bd93f9;
+  --accent-hover: #ff79c6;
+
+  --border-color: #44475a;
+}
+
+[data-theme='monokai'] {
+  --bg-darker: #222222;
+  --bg-dark: #272822;
+  --bg-light: #3e3d32;
+
+  --text-primary: #f8f8f2;
+  --text-secondary: #75715e;
+  --text-muted: #75715e;
+
+  --accent: #f92672;
+  --accent-hover: #fd971f;
+
+  --border-color: #3e3d32;
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
